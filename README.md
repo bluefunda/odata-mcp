@@ -227,6 +227,7 @@ config.go          # Config struct, environment variable loading, Vault override
 handlers.go        # Handlers struct, Initialize(), store selection
 tools.go           # query-odata-service MCP tool
 tools_discovery.go # list-metadata-files, list-available-services, query-service tools
+entity_selection.go # SAP-aware entity key matching + selectEntity() selection pipeline
 user_connection.go # per-user connections: cai-bff lookup, live $metadata, per-session servers
 chart.go           # generate-chart MCP tool (Anthropic-driven chart spec)
 resources.go       # MCP resources (metadata.xml, metadata-info.json)
@@ -243,7 +244,13 @@ internal/logger/   # Structured logging (zap)
 examples/          # Claude Desktop, Cursor, Docker Compose configs
 ```
 
-Everything is `package main`. Do not introduce sub-packages.
+Everything is `package main`, except `internal/logger/` (structured logging via zap).
+Do not introduce additional sub-packages.
+
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for the full development workflow (local
+smoke testing, MCP Inspector, adding a store/cache backend, commit conventions, PR
+checklist) and [`AGENTS.md`](AGENTS.md) for architecture notes and conventions aimed
+at AI coding agents.
 
 ## Support model
 
