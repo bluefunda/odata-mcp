@@ -6,7 +6,9 @@ on:
 
 jobs:
   release:
-    uses: bluefunda/release-foundry/.github/workflows/release-please.yml@main
+    uses: bluefunda/.github/.github/workflows/release-please.yml@main
+    with:
+      auto-merge: true
     permissions:
       contents: write
       pull-requests: write
@@ -16,7 +18,7 @@ jobs:
   deploy:
     needs: release
     if: ${{ needs.release.outputs.release_created }}
-    uses: bluefunda/release-foundry/.github/workflows/docker-deploy.yml@main
+    uses: bluefunda/.github/.github/workflows/docker-deploy.yml@main
     with:
       tag: ${{ needs.release.outputs.tag_name }}
       # The binary reports this version (startup log, /health) instead of "dev".
@@ -27,7 +29,7 @@ jobs:
   release-notes:
     needs: [release]
     if: ${{ needs.release.outputs.release_created }}
-    uses: bluefunda/release-foundry/.github/workflows/github-release-notes.yml@main
+    uses: bluefunda/.github/.github/workflows/github-release-notes.yml@main
     with:
       tag: ${{ needs.release.outputs.tag_name }}
     secrets:
