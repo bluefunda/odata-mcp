@@ -1,0 +1,14 @@
+# TEMPORARY canary (bluefunda/.github#32), do not merge: builds this repo's
+# image with bluefunda/.github's docker-deploy without pushing anything.
+name: Canary Docker
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  docker:
+    uses: bluefunda/.github/.github/workflows/docker-deploy.yml@main
+    with:
+      tag: canary
+      push: false
+    secrets:
+      GH_PAT: ${{ secrets.GH_PAT }}

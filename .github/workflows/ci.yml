@@ -8,7 +8,7 @@ on:
 
 jobs:
   ci:
-    uses: bluefunda/release-foundry/.github/workflows/go-ci.yml@main
+    uses: bluefunda/release-foundry/.github/workflows/go-ci.yml@feat/forward-workflows-to-dotgithub
     with:
       go-version: '1.25'
     secrets:
